@@ -14,5 +14,5 @@ target/
 .DS_Store
 
 ### Project ###
-logs/
+var/
 output/

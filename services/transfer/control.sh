@@ -11,9 +11,8 @@ app=transfer
 
 app_dir="$(pwd)"
 app_jar="${app}.jar"
-app_pid_file="${app_dir}/var/${app}.pid"
-app_env_file="${app_dir}/var/${app}.env"
-app_log_file="${app_dir}/log/console.log"
+app_pid_file="${app_dir}/var/run/${app}.pid"
+app_env_file="${app_dir}/var/run/${app}.env"
 
 function usage() {
   echo "Usage: ${0##*/} {start|stop|restart|status} [profile]"
@@ -72,10 +71,10 @@ function start() {
     return 1
   fi
 
-  mkdir -p log var
+  mkdir -p var/run var/log
 
   echo "starting ${app} with profile: ${env} ..."
-  nohup "${app_cmd}" -jar "${app_jar}" --spring.profiles.active="${env}" >> "${app_log_file}" 2>&1 &
+  nohup "${app_cmd}" -jar "${app_jar}" --spring.profiles.active="${env}" >/dev/null 2>&1 &
   pid=$!
   echo "${pid}" > "${app_pid_file}"
   echo "${env}" > "${app_env_file}"
@@ -89,7 +88,7 @@ function start() {
 
   rm -f "${app_pid_file}" "${app_env_file}"
   echo "${app} failed to start, last log:" >&2
-  tail -n 20 "${app_log_file}" 2>/dev/null >&2 || true
+  tail -n 20 "${app_dir}/var/log/info.log" 2>/dev/null >&2 || true
   return 1
 }
 

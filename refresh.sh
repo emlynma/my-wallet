@@ -16,5 +16,5 @@ mvn clean install -pl core,data -DskipTests
 mvn clean
 
 # 清理运行产物
-find . -type d -name "log" -exec rm -rf {} +
+find . -type d -name "var" -exec rm -rf {} +
 find . -type d -name "output" -exec rm -rf {} +
