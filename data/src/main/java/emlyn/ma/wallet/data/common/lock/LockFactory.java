@@ -1,5 +1,6 @@
 package emlyn.ma.wallet.data.common.lock;
 
+import emlyn.ma.wallet.core.handler.lock.Lock;
 import emlyn.ma.wallet.data.mapper.ExchangeMapper;
 import emlyn.ma.wallet.data.mapper.RechargeMapper;
 import emlyn.ma.wallet.data.mapper.WithdrawMapper;

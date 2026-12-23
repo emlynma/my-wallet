@@ -1,4 +1,4 @@
-package emlyn.ma.wallet.data.common.lock;
+package emlyn.ma.wallet.core.handler.lock;
 
 public interface Lock {
 

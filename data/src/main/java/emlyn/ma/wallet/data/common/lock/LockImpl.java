@@ -2,6 +2,7 @@ package emlyn.ma.wallet.data.common.lock;
 
 import emlyn.ma.wallet.core.error.SysErrorCode;
 import emlyn.ma.wallet.core.exception.SysException;
+import emlyn.ma.wallet.core.handler.lock.Lock;
 import emlyn.ma.wallet.core.utility.FuncUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
